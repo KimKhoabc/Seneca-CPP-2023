@@ -1,0 +1,112 @@
+CREATE OR REPLACE PROCEDURE CheckEvenOdd (num1 IN NUMBER, num2 IN NUMBER) IS
+    sumResult NUMBER;
+BEGIN
+    sumResult := num1 + num2;
+    DBMS_OUTPUT.PUT_LINE('You entered the numbers ' || num1 || ' and ' || num2 || ' which add up to ' || sumResult);
+    IF MOD(sumResult, 2) = 0 THEN
+        DBMS_OUTPUT.PUT_LINE(sumResult || ' is an even number');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE(sumResult || ' is an odd number');
+    END IF;
+END;
+
+
+/
+SET SERVEROUTPUT ON
+EXECUTE CheckEvenOdd(10, 15);
+/
+
+CREATE OR REPLACE PROCEDURE GetOrderDetails (order_num IN NUMBER) IS
+    order_date DATE;
+    customer_name VARCHAR2(100);
+    customer_number NUMBER;
+    city VARCHAR2(50);
+    phone VARCHAR2(20);
+    credit_limit NUMBER;
+    order_status VARCHAR2(20);
+BEGIN
+    SELECT o.orderdate, c.customername, c.customernumber, c.city, c.phone, c.creditlimit, o.status
+    INTO order_date, customer_name, customer_number, city, phone, credit_limit, order_status
+    FROM orders o
+    JOIN customers c ON o.customernumber = c.customernumber
+    WHERE o.ordernumber = order_num;
+    
+    DBMS_OUTPUT.PUT_LINE('Order Date: ' || TO_CHAR(order_date, 'YY-MM-DD'));
+    DBMS_OUTPUT.PUT_LINE('Customer: ' || customer_name);
+    DBMS_OUTPUT.PUT_LINE('Customer #: ' || customer_number);
+    DBMS_OUTPUT.PUT_LINE('City: ' || city);
+    DBMS_OUTPUT.PUT_LINE('Phone: ' || phone);
+    DBMS_OUTPUT.PUT_LINE('Credit Limit: ' || credit_limit);
+    DBMS_OUTPUT.PUT_LINE('Order Status: ' || order_status);
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Order not found for order number: ' || order_num);
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('An error occurred while retrieving order details.');
+END;
+/
+SET SERVEROUTPUT ON
+EXECUTE GetOrderDetails(10424);
+    
+
+CREATE TABLE PATIENTS AS
+SELECT * FROM dbs311_243zbb60.PATIENTS;
+
+CREATE TABLE INSURANCECO AS
+SELECT * FROM dbs311_243zbb60.INSURANCECO;
+
+SELECT 
+    PATIENTID, 
+    FIRSTNAME, 
+    LASTNAME, 
+    PINSURNUM, 
+    TO_CHAR(BIRTHDATE, 'YY-MM-DD') AS BIRTHDATE,  -- Format BIRTHDATE to YY-MM-DD
+    SMOKER, 
+    CHARGE, 
+    INSUREPAYS
+FROM PATIENTS
+WHERE PINSURNUM = 555;
+
+
+
+CREATE OR REPLACE PROCEDURE SMOKERADJUSTMENT (
+    insurance_company_id IN NUMBER,
+    adjustment_percentage IN NUMBER
+) IS
+    insurance_name VARCHAR2(100);
+BEGIN
+    SELECT INSURENAME INTO insurance_name 
+    FROM INSURANCECO
+    WHERE INSNUM = insurance_company_id;
+
+    UPDATE PATIENTS
+    SET CHARGE = CHARGE * (1 - adjustment_percentage / 100)
+    WHERE SMOKER = 'N'
+    AND PINSURNUM = insurance_company_id;
+
+    DBMS_OUTPUT.PUT_LINE('Charge reduced by ' || adjustment_percentage || '% for non-smokers insured by ' || insurance_name);
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Insurance company not found for ID: ' || insurance_company_id);
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('An error occurred while adjusting the charges.');
+END;
+/
+
+SET SERVEROUTPUT ON;
+EXECUTE SMOKERADJUSTMENT(555, 10);
+
+/
+SELECT 
+    PATIENTID, 
+    FIRSTNAME, 
+    LASTNAME, 
+    PINSURNUM, 
+    TO_CHAR(BIRTHDATE, 'YY-MM-DD') AS BIRTHDATE,  -- Format BIRTHDATE to YY-MM-DD
+    SMOKER, 
+    CHARGE, 
+    INSUREPAYS
+FROM PATIENTS
+WHERE PINSURNUM = 555;

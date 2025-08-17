@@ -1,0 +1,17 @@
+Reflection
+
+Challenges I Faced:
+It was hard to manage the database when checking out guests and saving bills.
+I got errors when two database operations happened at the same time.
+Making the available rooms update properly after checkout or cancel was tricky.
+
+Solutions:
+I made sure every database action opened and closed its own connection to avoid locking.
+I used background threads for some database saves to prevent freezing.
+I updated the available rooms right after any reservation change.
+
+Things I Learned:
+How to manage database connections properly in Java.
+How to use JavaFX to switch between scenes and pass data between controllers.
+How to log errors and handle exceptions better.
+How to calculate taxes and discounts in a billing system.

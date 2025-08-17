@@ -1,0 +1,28 @@
+*** Start of Concatenating Strings Demo ***
+Type the 1st string (q - to quit):
+alo2
+Type the 2nd string:
+alo3
+Concatenated string is 'alo2alo3'
+Type the 1st string (q - to quit):
+Kim
+Type the 2nd string:
+Khoa
+Concatenated string is 'KimKhoa'
+Type the 1st string (q - to quit):
+!@#@!$@$!@$#
+Type the 2nd string:
+
+Concatenated string is '!@#@!$@$!@$#'
+Type the 1st string (q - to quit):
+123456789012345678901234567890123456789012345678901234567890123456789012345678901
+Type the 2nd string:
+Concatenated string is '12345678901234567890123456789012345678901234567890123456789012345678901234567801'
+Type the 1st string (q - to quit):
+
+Type the 2nd string:
+
+Concatenated string is ''
+Type the 1st string (q - to quit):
+q
+*** End of Concatenating Strings Demo ***

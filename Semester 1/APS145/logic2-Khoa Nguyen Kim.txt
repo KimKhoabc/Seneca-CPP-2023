@@ -1,0 +1,23 @@
+Khoa Nguyen Kim - Logic 2
+
+Function processPerishableItem(itemType, itemDetails):
+  IF itemType == "By Weight":
+    weight = readWeightFromScale()
+    IF weight > 0:
+      pricePerKg = fetchPricePerKg(itemDetails)
+      totalPrice = calculateTotalPriceByWeight(weight, pricePerKg)
+      displayTotalPrice(totalPrice)
+    ELSE:
+      displayErrorMessage("Invalid weight. Please reweigh the item.")
+   
+  ELSE IF itemType == "By Quantity":
+    quantity = promptUserForQuantity(itemDetails)
+    IF quantity > 0:
+      pricePerUnit = fetchPricePerUnit(itemDetails)
+      totalPrice = calculateTotalPriceByQuantity(quantity, pricePerUnit)
+      displayTotalPrice(totalPrice)
+    ELSE:
+      displayErrorMessage("Invalid quantity. Please enter a valid number.")
+   
+  ELSE:
+    displayErrorMessage("Invalid item type selected.")

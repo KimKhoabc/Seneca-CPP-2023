@@ -1,0 +1,39 @@
+*** Start of Indexing Strings Demo ***
+Type not empty string (q - to quit):
+banana
+Type the character position within the string:
+3
+The character found at 3 position is 'a'
+Type not empty string (q - to quit):
+canada
+Type the character position within the string:
+d
+The character found at 0 position is 'c'
+Type not empty string (q - to quit):
+canada
+Type the character position within the string:
+5
+The character found at 5 position is 'a'
+Type not empty string (q - to quit):
+canada
+Type the character position within the string:
+4
+The character found at 4 position is 'd'
+Type not empty string (q - to quit):
+canada
+Type the character position within the string:
+!
+The character found at 0 position is 'c'
+Type not empty string (q - to quit):
+123456789012345678901234567890123456789012345678901234567890123456789012345678901
+Type the character position within the string:
+The character found at 1 position is '2'
+Type not empty string (q - to quit):
+
+Type the character position within the string:
+
+Too big... Position reduced to max. availbale
+The character found at -1 position is '̀'
+Type not empty string (q - to quit):
+q
+*** End of Indexing Strings Demo ***

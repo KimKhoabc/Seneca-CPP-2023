@@ -1,0 +1,48 @@
+Khoa Nguyen Kim_Logic 2
+
+Function exploreRoomA():
+    totalGameTime = 0
+    
+    # Determine starting player for the first game
+    startingPlayer = RandomBinary()  # Returns 1 or 2
+    
+    # Prompt Player-1 to choose identifier symbol
+    if startingPlayer == 1:
+        humanSymbol = PromptPlayerSymbol()  # Function to prompt for symbol choice for Player-1
+        computerSymbol = (humanSymbol == "X") ? "O" : "X"  # Set computer's symbol opposite to Player-1's choice
+    else:
+        computerSymbol = RandomSymbol()  # Function to randomly assign computer symbol
+        humanSymbol = (computerSymbol == "X") ? "O" : "X"  # Set Player-1's symbol opposite to computer's choice
+    
+    # Loop for playing 3 games
+    for game in range(3):
+        gameStartTime = CurrentTime()  # Record start time of the game
+        
+        # Initialize game board
+        ClearBoard()  # Clear the board for a new game
+        
+        currentPlayer = startingPlayer
+        gameWinner = None
+        
+        # Play the game until a winner or tie is determined
+        while gameWinner is None:
+            if currentPlayer == 1:
+                if currentPlayer == startingPlayer:
+                    MakeMove(currentPlayer)  # Player-1's move (human)
+                else:
+                    MakeMove(currentPlayer, GetComputerMove())  # Player-1's move (human)
+            else:
+                MakeMove(currentPlayer, GetComputerMove())  # Player-2 (computer) move
+                
+            gameWinner = CheckWinner()  # Check if there's a winner or tie
+            currentPlayer = TogglePlayer(currentPlayer)  # Function to switch players
+            
+        # Update total game time based on outcomes
+        if gameWinner == 1:
+            totalGameTime += 4  # Increment time by 4 minutes for a win
+        elif gameWinner == 2:
+            totalGameTime += 15  # Add 15 minutes for a loss
+        else:
+            totalGameTime += 8  # Add 8 minutes for a tie
+        
+    Return totalGameTime  # Return the accumulated time for all three games

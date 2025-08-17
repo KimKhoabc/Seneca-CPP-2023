@@ -1,0 +1,30 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Categories</h2>
+    <hr />
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Category ID</th>
+            <th>Category Name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (categories && categories.length > 0) { %>
+            <% categories.forEach(category => { %>
+              <tr>
+                <td><a href="/items?category=<%= category.id %>"><%= category.id %></a></td>
+                <td><a href="/items?category=<%= category.id %>"><%= category.category %></a></td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="2" class="text-center"><strong><%= message || "No categories found" %></strong></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

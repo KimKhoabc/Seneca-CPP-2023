@@ -1,0 +1,51 @@
+# Analysis and Application Description
+
+## Assumptions and Decisions
+
+- **Country Data Integration**: We assume `olympics_country.csv` (columns: `noc`, `country`) and `nocs.csv` (assumed columns: `code`, `country`) use standard IOC country codes. We combine them into `new_olympics_country.csv` by taking all entries from `olympics_country.csv` and adding new codes from `nocs.csv` if not already present, preserving historical names unless updated in Paris data.
+- **Athlete Deduplication**: Athletes are matched between `olympic_athlete_bio.csv` and `athletes.csv` using `name` and `born` (birth date) fields. We assume these uniquely identify athletes despite potential spelling variations, as athlete IDs differ across sources.
+- **Event Results**: We assume `athletes.csv` lists all Paris 2024 participants with their events, and `medallists.csv` provides medal details. Non-medalists’ results are included with empty medal fields due to limited data.
+- **Missing Data**: For incomplete `born` dates (e.g., year only), we estimate as `01-Jan-YYYY`. Unparseable or missing dates become empty strings.
+- **Paris Games**: We assume `events.csv` provides event names for Paris 2024, and we add a single Paris 2024 entry to `new_olympics_games.csv` with a new `edition_id`.
+
+## Data Structures Used
+
+- **Dictionaries**: 
+  - Key: Country code (`noc` or `code`), Value: Country name – for mapping in `new_olympics_country.csv`.
+  - Key: Athlete ID, Value: Birth date – for age calculation in `new_olympic_athlete_event_results.csv`.
+- **Lists**: Store rows from CSV files (e.g., athlete records, event results) for sequential processing.
+- **Sets**: Track unique keys (e.g., `(name, born)` tuples) to avoid duplicates.
+- **Built-in Python Structures**: We rely on `list`, `dict`, and `set` from Python’s standard library, as per project restrictions.
+
+## Data Manipulation Process
+
+- **Country Data**: Read both country files into a dictionary, update with new entries, write to `new_olympics_country.csv`.
+- **Athlete Bio**: Clean `born` dates in `olympic_athlete_bio.csv` and `athletes.csv`, deduplicate using a set, assign new IDs, and write to `new_olympic_athlete_bio.csv`.
+- **Games**: Append Paris 2024 from `events.csv` to `olympics_games.csv` with a new ID, write to `new_olympics_games.csv`.
+- **Event Results**: Append Paris 2024 participations from `athletes.csv` and medals from `medallists.csv` to `olympic_athlete_event_results.csv`, calculate ages, write to `new_olympic_athlete_event_results.csv`.
+- **Medal Tally**: Group event results by edition and country, count unique athletes and medals, write to `new_medal_tally.csv`.
+
+## Runtime Analysis
+
+Let:
+- `n` = records in `olympic_athlete_event_results.csv`
+- `a` = records in `olympic_athlete_bio.csv`
+- `p` = records in `athletes.csv`
+- `e` = records in `events.csv`
+- `m` = records in `medallists.csv`
+
+- **Cleaning Data**:
+  - Cleaning `born` in `olympic_athlete_bio.csv`: O(a) – linear pass to parse dates.
+  - Cleaning `born` in `athletes.csv`: O(p) – similar linear pass.
+  - Total: O(a + p).
+- **Adding Paris Data**:
+  - Countries: O(c + k) where `c` and `k` are small (country records), effectively O(1).
+  - Athletes: O(a + p) for reading and deduplication via set operations.
+  - Games: O(g + e) where `g` is games records (small), approximated as O(e).
+  - Event Results: O(n + p + m) for reading and appending records.
+  - Total: O(a + p + n + m) assuming `e` is small.
+- **Generating Medal Tally**:
+  - Processing `new_olympic_athlete_event_results.csv`: O(n + p + m) to group and count.
+  - Total: O(n + p + m).
+
+These runtimes assume dictionary and set operations (e.g., lookups) are O(1) on average.

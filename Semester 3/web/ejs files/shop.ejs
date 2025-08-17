@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop - My Store</title>
+</head>
+<body>
+    <h1>Shop</h1>
+
+    <!-- Display the current item title -->
+    <h2><%= data.item.title %></h2>
+
+    <!-- Use <%- %> to render the HTML body content safely -->
+    <div>
+        <%- data.item.body %>  <!-- This will render the body HTML safely -->
+    </div>
+
+    <!-- Render other item information -->
+    <p>Price: <%= data.item.price %></p>
+    <p>Category: <%= data.item.category %></p>
+    <p>Last Updated: <%= data.item.postDate %></p>
+
+    <h3>Items</h3>
+    <ul>
+        <% data.items.forEach(item => { %>
+            <li>
+                <a href="/shop/<%= item.id %>"><%= item.title %></a>
+            </li>
+        <% }) %>
+    </ul>
+
+    <h3>Categories</h3>
+    <ul>
+        <% data.categories.forEach(category => { %>
+            <li>
+                <a href="/shop?category=<%= category.id %>"><%= category.name %></a>
+            </li>
+        <% }) %>
+    </ul>
+</body>
+</html>

@@ -1,0 +1,3 @@
+﻿  core.c
+D:\CPP_classes\IPC144\MS1\core.c(168,40): warning C4028: formal parameter 1 different from declaration
+  a1ms1.vcxproj -> D:\CPP_classes\IPC144\MS1\x64\Debug\a1ms1.exe

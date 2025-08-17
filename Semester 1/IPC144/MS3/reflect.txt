@@ -1,0 +1,43 @@
+/*/////////////////////////////////////////////////////////////////////////
+                        Assignment 1 - Milestone 3
+Full Name  : Khoa Nguyen Kim
+Student ID#: 104574231
+Email      : kknguyen8@myseneca.ca
+Section    : ZII
+
+Authenticity Declaration:
+I declare this submission is the result of my own work and has not been
+shared with any other student or 3rd party content provider. This submitted
+piece of work is entirely of my own creation.
+/////////////////////////////////////////////////////////////////////////*/
+
+1.
+Function 1: viewAllAppointments: void viewAllAppointments(struct ClinicData* data);
+
+Purpose: This function displays all scheduled appointments in chronological order, providing a comprehensive view of the clinic's appointments. It sorts appointments by date and time, retrieving patient information related to each appointment. It enhances the application by allowing staff to see all appointments at a glance and manage their schedules effectively.
+
+Value:  This function greatly benefits the clinic's workflow by arranging appointments in a logical order, allowing staff to efficiently plan their daily schedules. By providing a structured and readable format, it streamlines the management of patient appointments, ensuring optimal resource allocation and facilitating a seamless experience for both patients and clinic personnel.
+
+Function 2: viewAppointmentSchedule: void viewAppointmentSchedule(struct ClinicData* data);
+
+Purpose: This function enables the staff to view appointments for a specific date entered by the user. It prompts the user for a date, retrieves appointments scheduled for that date, and displays relevant patient information. It contributes to better organization and planning by providing a detailed view of appointments on a particular day.
+
+Value: This function allows targeted viewing of appointments on a chosen date, assisting staff in managing daily schedules more effectively. It aids in allocating resources, preparing for specific patient visits, and ensuring a smooth workflow on a given day.
+
+Function 3: addAppointment: void addAppointment(struct Appointment* appoint, int maxAppointments, struct Patient* patients, int maxPatients);
+
+Purpose: This function facilitates the addition of new appointments to the clinic's schedule. It prompts the user to enter patient information and schedule details for the appointment, checks for availability, and adds the appointment to the schedule. This function provides a streamlined process for creating and managing appointments.
+
+Value: By enabling the addition of appointments within the system, this function assists staff in efficiently scheduling patient visits, ensuring that patient needs are met promptly, and clinic resources are optimally utilized.
+
+2. Minimized `scanf` Calls
+
+Using "scanf" less in the client.c code on purpose to make the application better. It helps to prevent problems and makes the user experience smoother. Handling Mistakes: "scanf" can have issues if the user puts in unexpected things. This could mess up the program or even make it crash. By using "scanf" less, we lower the chances of these mistakes happening, and the program becomes more stable. Making Users-friendly: Instead of only using "scanf," it's made special ways for the program to check if the user's input is good. These special ways make sure users type in the right kind of stuff, like numbers in a certain range or the correct letters. This helps users understand what they need to type, making the program friendlier and reducing the chance of mistakes. Easy to Read and Fix: Using "scanf" a lot can make the code messy and hard to understand. But by creating our own input ways, the code looks neater. This makes it simpler for other developers to read, change, and fix the code if needed. So, by using "scanf" less, we can prevent problems before they happen. It makes the program nicer for users, and it keeps the code clean and easy for developers to work with.
+
+3. Module Placement Consideration
+
+viewAllAppointments: This function was placed in the "AppointmentManager" module. The reasoning behind this decision revolves around the function's role in managing and displaying all scheduled appointments. The "AppointmentManager" module deals specifically with the overall handling of appointments. Placing viewAllAppointments here ensures that all operations and functions related to appointment viewing and management are centralized, making it easier for developers to maintain and update appointment-related functionalities in one designated location.
+
+viewAppointmentSchedule: Similar to viewAllAppointments, this function also resides in the "AppointmentManager" module. It handles the task of displaying appointment schedules, making it closely related to the overall management of appointments. Grouping it within the same module as other appointment-related functions promotes cohesion and allows for cohesive management of all appointment viewing functionalities.
+
+addAppointment: This function was placed within the "AppointmentAddition" module. Its primary role is to handle the addition of new appointments to the system. By placing it in a module specifically dedicated to adding appointments, the codebase becomes more modular and organized. This separation of concerns ensures that operations related to adding appointments are distinct and isolated, simplifying maintenance and updates while enhancing code readability.

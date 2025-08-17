@@ -1,0 +1,6 @@
+﻿  manipulating.c
+D:\CPP_classes\CPR101\Project new code in 2224\manipulating.c(61,67): warning C4474: 'printf' : too many arguments passed for format string
+  D:\CPP_classes\CPR101\Project new code in 2224\manipulating.c(61,67):
+  placeholders and their parameters expect 1 variadic arguments, but 2 were provided
+  
+  Project1.vcxproj -> D:\CPP_classes\CPR101\Project new code in 2224\manuplating\x64\Debug\Project1.exe

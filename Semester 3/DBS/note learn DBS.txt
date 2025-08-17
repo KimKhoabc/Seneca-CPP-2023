@@ -1,0 +1,201 @@
+note learn DBS (ALL FUNCTION)
+
+LECTURE 1 (5/9)
+____________________________________________________________________________
+
+INNER JOIN 2nd data ON 1st.column = 2nd.column
+RIGHT JOIN
+LEFT JOIN
+FULL JOIN
+
+CREATE TABLE new_table AS
+SELECT * FROM old_table
+
+DROP TABLE table
+
+
+LOWER(‘DATABASE systems’) database systems
+UPPER(‘DATABASE systems’) DATABASE SYSTEMS
+INITCAP(‘DATABASE systems’) Database Systems
+
+Function Returning Result
+CONCAT(‘Database’, ‘Systems’) DatabaseSystems
+SUBSTR (‘DatabaseSystems’,1,4) Data
+LENGTH(‘DatabaseSystems’) 15
+INSTR(‘DatabaseSystems’, ‘b’) 5
+LPAD(‘Tommy’, 10, ‘*’) *****Tommy
+RPAD(‘Tommy’, 10, ‘*’) Tommy*****
+REPLACE(‘Jack and Jue’, ‘J’, ‘Bl’) Black and Blue
+TRIM (<BOTH><LEADING><TRAILING> strip character FROM argument
+NVL(<column>,<replacement> Replaces NULL with <rep> in <col>
+
+Function Returning Result
+ROUND(5.678, 2) 5.68
+TRUNC(5.678, 2) 5.67
+MOD(10, 3) 1
+
+SELECT SYSDATE
+
+SELECT CAST(25.65 AS DECIMAL(7,1);
+
+IFNULL(NULL, alt_value)
+NVL(cast(COLUMN as CHAR(10)),'No Value') COLUMN //use in char, no number type
+
+LECTURE 2 (9/9)
+____________________________________________________________________________
+General Comparison Functions
+ Comparison functions allow for two or more values to be
+compared during a SQL statement to help define the desired
+result set. There is a large set of comparison functions.
+ >, <=, >=, =, !=, <>
+ AND
+ OR
+ IN(21,51,38) = Only include result 20, 38 & 51
+NOT COLUMN IN(21,51,38)
+ COLUMN BETWEEN 100 AND 200
+ COLUMN NOT BETWEEN 100 AND 200
+ COLUMN LIKE '%A': get every name ends with A
+ NOT LIKE
+ WHERE COLUMN IS NULL
+ IS NOT
+
+Group Functions Examples
+ AVG ( [distinct | ALL] expression)
+ Average value of n, ignoring null values
+
+ COUNT ( { * [distinct | ALL] })
+ Number of rows where expr evaluates to something other than null - count all
+selected rows using * including duplicates and nulls unless you use distinct
+
+ MAX([DISTINCT|ALL]expression)
+ Maximum value of expr, ignoring null values
+
+ MIN([DISTINCT|ALL]expression)
+ Minimum value of expr, ignoring null values
+
+ SUM([DISTINCT|ALL] expression)
+ Sum values of n, ignoring null values
+
+ STDDEV([DISTINCT|ALL]n)
+ Standard deviation of n, ignoring null values
+
+ VARIANCE ([DISTINCT|ALL]n)
+ Variance of n, ignoring null values
+
+SELECT COLUMN_WANT_TO_GROUP
+	VALUE
+FROM TABLE
+(WHERE COLUMN_WANT_TO_GROUP = 'SINGLEANSWER') //IF 1 OUTPUT
+GROUP BY COLUMN_WANT_TO_GROUP
+HAVING ??? > 40
+ORDER BY COLUMN_WANT_TO_GROUP (DESC)
+
+SELECT count(distinct customernumber) || ' customer have entered ' || count(customernumber) || ' orders.' as message
+
+
+LECTURE 3 (16/9)
+____________________________________________________________________________
+FETCH FIRST 5 ROWS ONLY
+
+Subqueries
+ SELECT <select list>
+ FROM <table>
+ WHERE <expression> <operator>
+ (SELECT <select list>
+ FROM <table>
+ WHERE <expression> <operator>)
+
+Subqueries – Multi Row Subqueries
+ To use a Subquery that returns more than one row you need to
+use a Multiple-row operator
+ IN – Equal to any member in the list
+ ANY – Compare value to each value returned by the subquery
+ ALL – Compare value to every value returned by the subquery
+
+CREATE TABLE 4343784 AS (
+SELECT ....
+FROM OLD_TABLE
+WHERE...) WITH DATA
+
+INSERT INTO 4343784 (
+SELECT ....
+FROM OLD_TABLE
+WHERE...)
+
+DELETE FROM 12131
+WHERE ..
+
+EXTRACT(MONTH FROM o.orderdate) = 5
+TO_CHAR(o.orderdate, 'YY/MM/DD')
+
+
+LECTURE 4 (23/9)
+____________________________________________________________________________
+
+Set Operators
+ UNION – returns all rows across both tables, excluding
+duplicates
+ UNION ALL – returns all rows across both tables, including
+duplicates
+ INTERSECT – returns common rows across both tables,
+excluding duplicates
+ INTERSECT ALL – returns common rows across both tables,
+including duplicates
+ DB2 EXCEPT – returns rows unique to “LEFT” table, excluding
+duplicates
+ DB2 EXCEPT ALL – returns rows unique to “LEFT” table,
+including duplicates
+ Oracle uses MINUS instead of EXCEPT
+
+UPDATE Customers
+SET ContactName = 'Alfred Schmidt', City= 'Frankfurt'
+WHERE CustomerID = 1;
+
+FROM customers c
+JOIN orders o ON c.customernumber = o.customernumber
+
+alter table ffdfd
+add column dddh char(15)
+drop column ffh
+
+insert into sdjdsd
+(select ... from ...)
+
+et Operators – Additional Guidelines
+ You must match the data type when columns do not exist in one
+or the other table
+ You can use various functions like CAST, TO_CHAR or any other
+conversion function to ensure data types match
+ SELECT department_id,
+ TO_NUMBER (null) as location,
+ hire_date
+ FROM employees
+ UNION
+ SELECT department_id,
+ location_id,
+ TO_DATE (null)
+ FROM departments;
+Set Operators – Additional Guidelines
+ when columns do not exist in one or the other table
+ SELECT employee_id,
+ job_id, salary
+ FROM employees
+ UNION
+ SELECT employee_id,
+ Job_id,
+ 0
+ FROM job_history;
+Set Operators – Additional Guidelines
+ The expressions in the SELECT lists must match in number.
+ If you select 3 columns in A, then must have 3 columns in B
+ The data type of each column in the second query must match
+the data type of its corresponding column in the first query.
+ Parentheses can be used to alter the sequence of execution.
+ ORDER BY clause can appear only at the very end of the
+statement.
+ Duplicate rows are automatically eliminated except in UNION
+ALL.
+ Column names from the first query are the ones that appear in
+the result.
+ The output is sorted in ascending order by default except in
+UNION ALL
